@@ -1,23 +1,59 @@
-# JARVIS
+# JARVIS — Versão 1.0.3
 
-Assistente pessoal de voz e interface de computador, criado e mantido por **JefersonPc**.
+Assistente pessoal de voz, automação, produtividade e interface HUD para computador, criado e mantido por **JefersonPc**.
 
-O JARVIS combina conversa por voz, ferramentas para o computador, monitoramento local e uma interface futurista. O projeto oferece suporte a Windows, macOS e Linux, com recursos que dependem do sistema operacional e dos serviços configurados.
+O JARVIS combina conversa por voz em tempo real, ferramentas modulares para o computador, visão de tela e câmera sob demanda, automação assistida com autorização explícita, monitoramento local e uma interface holográfica futurista. O projeto oferece suporte a Windows, macOS e Linux, com recursos adaptados às capacidades de cada sistema operacional e aos provedores configurados.
+
+## Novidades da versão 1.0.3
+
+- **Versão oficial atualizada para `1.0.3`** (`core/edition.py`, `core/updater.py`, `gui/theme.py` e cabeçalho do HUD).
+- **Fila inteligente de falas e notificações (`core/speech_queue.py`):** enquanto o JARVIS está em conversa ativa, respondendo a ferramentas ou reproduzindo áudio/eco, notificações, lembretes, avisos de atualização, rotinas e confirmações aguardam em fila priorizada para falar em sequência, sem cortar a fala atual.
+- **Tela de atualização em tempo real com GitHub Releases (`core/updater.py`, `gui/update_overlay.py`):** monitora automaticamente `JefersonPc/JARVIS-IA-Donwload` usando `ETag`, anuncia por voz os detalhes de novas versões disponíveis, exibe progresso de download com verificação SHA-256 e bloqueia o uso enquanto houver atualização pendente até o download ser concluído.
+- **Armazenamento unificado no Windows (`core/paths.py`, `actions/storage_info.py`):** todas as configurações, chaves, memórias, tarefas, relatórios, rotinas, histórico e permissões ficam organizadas por categoria em `%LOCALAPPDATA%\Jarvis IA\Armazenamento Interno Jarvis IA` (mantendo o repositório limpo).
+- **Segurança, permissões lembradas e histórico auditável:** cartões de confirmação separados por ação sensível com opção opcional e temporária de lembrar permissão (`core/action_permissions.py`), histórico consultável/limpável (`core/action_history.py`) e gravação de tela local controlada (`actions/screen_recording.py`).
+- **Executável Windows (`.exe`) e estabilidade de interface:** ocultação de janelas de console auxiliares no Windows e empacotamento completo via `JARVIS.spec`.
 
 ## Interface
 
-- **HUD holográfico:** núcleo animado, camadas visuais, brilho, profundidade, temas e movimento ajustáveis.
-- **Painéis móveis:** painéis laterais podem ser reposicionados e restaurados.
-- **Central de atividade:** reúne conversa, eventos do sistema, extensões e arquivos recebidos. E-mail, mensageiros e notificações externas só aparecem quando uma integração compatível for instalada e configurada.
-- **Monitoramento:** gráficos de CPU, memória e tráfego de rede com histórico recente. A disponibilidade de dados varia conforme o sistema e as dependências instaladas.
-- **Aplicativos e janelas:** lista e controles locais de janelas disponíveis, sujeitos às capacidades de cada sistema operacional.
-- **Comandos:** campo de texto, microfone, controles inferiores e menu flutuante para acessar as áreas do aplicativo.
-- **Rótulos personalizáveis:** os campos de comandos e controles podem ser renomeados.
-- **Acesso pelo celular:** painel remoto com pareamento por código temporário ou QR, envio de comandos e arquivos.
+- **HUD holográfico:** núcleo animado reativo à voz e ao áudio, temas e cor personalizáveis, escala de UI ajustável e subtítulo com a versão ativa (`JARVIS v1.0.3`).
+- **Central do JARVIS e painéis móveis:** acesso rápido a Configurações, Controles, Memória, Permissões Lembradas, Histórico de Ações, Extensões, Atualizações do GitHub e Motor/Provedores.
+- **Central de atividade e mídia:** exibe transcrições, eventos do sistema, resultados de busca, revisões estruturadas, questionários e vídeos/imagens diretamente no painel central.
+- **Monitoramento local:** gráficos em tempo real de CPU, memória e rede com histórico recente.
+- **Aplicativos e janelas:** listagem e controle local de aplicativos e janelas do sistema.
+- **Múltiplos modos de entrada:** microfone contínuo com guarda contra eco (`core/echo.py`), palavra de ativação local opcional (`Hey Jarvis`), modo apertar para falar e campo de texto integrado.
+- **Acesso pelo celular:** painel remoto em rede local (`dashboard/`) com pareamento por código temporário ou QR, comandos de voz/texto e envio de arquivos.
 
-## Instalação
+## Armazenamento Interno e Configurações
 
-Recomenda-se Python 3.11 a 3.13. Versões mais novas podem funcionar, mas ainda não foram validadas pelo instalador.
+No **Windows**, os dados persistentes do usuário ficam fora da pasta do código-fonte, separados por subpastas em:
+
+`%LOCALAPPDATA%\Jarvis IA\Armazenamento Interno Jarvis IA\`
+
+| Subpasta | Conteúdo armazenado |
+|---|---|
+| `config/` | Arquivo `api_keys.json` com chave Gemini, preferências, voz, tema e provedores |
+| `long_term/` | Memória de longo prazo e resumo de sessões (`long_term.json`) |
+| `tasks/` | Estado e pontos de retomada de tarefas em segundo plano |
+| `reports/` | Relatórios detalhados gerados por tarefas e análises |
+| `routines/` | Lembretes e rotinas agendadas (`routines.json`) |
+| `action_history/` | Registro local das ações executadas (`action_history.json`) |
+| `permissions/` | Permissões lembradas e suas datas de expiração |
+| `updater/` e `updates/` | Estado do verificador de versões e pacotes baixados do GitHub |
+| `certs/` | Certificados TLS usados quando o painel remoto HTTPS está habilitado |
+| `project_briefs/` | Resumos de arquitetura em cache usados pelo agente de desenvolvimento |
+
+Em **Linux/macOS**, a estrutura padrão utiliza `config/`, `memory/` e `reports/` no diretório da aplicação.
+
+## Documentação para Usuários Finais (Download)
+
+A pasta [`download/`](download/) reúne os documentos voltados para quem baixa a versão final do JARVIS:
+
+- [`download/README.md`](download/README.md): guia completo de recursos, funcionamento, chaves de API, provedores, segurança, memória e privacidade (sem comandos de terminal).
+- [`download/download.md`](download/download.md): registro detalhado das versões, novidades, melhorias e correções de cada lançamento.
+
+## Instalação (Código-Fonte)
+
+Recomenda-se Python 3.11 a 3.13 (versões mais novas podem exigir pacotes atualizados de áudio/Qt).
 
 ```powershell
 cd C:\Users\jefer\Downloads\JARVIS-IA
@@ -25,55 +61,52 @@ python setup.py
 python main.py
 ```
 
-O instalador instala as dependências Python e os navegadores do Playwright. Também é possível instalar as dependências com `python -m pip install -r requirements.txt`. No Linux, algumas ações podem exigir ferramentas nativas opcionais, como `pactl`, `brightnessctl`, `systemd-run` ou `xdg-open`.
+O instalador instala as dependências Python de `requirements.txt` e os navegadores do Playwright. Para gerar o executável Windows empacotado:
 
-## Provedores de voz e IA
+```powershell
+python -m PyInstaller --noconfirm --clean JARVIS.spec
+```
 
-O provedor Gemini requer uma chave da API. O aplicativo solicita a chave na primeira configuração e a guarda localmente em `config/api_keys.json`. Não inclua esse arquivo em commits nem compartilhe a chave.
+No Linux, algumas ações nativas opcionais podem utilizar `pactl`, `brightnessctl`, `systemd-run` ou `xdg-open`.
 
-Também há uma arquitetura para provedores alternativos de reconhecimento de fala, modelo de linguagem e síntese de voz. Alguns desses serviços exigem instalação, configuração local ou credenciais externas próprias. O modo local depende dos modelos e pacotes opcionais escolhidos.
+## Provedores de Voz e IA
 
-## Acesso remoto e privacidade
+O modo principal usa o **Gemini Live**, exigindo uma chave da API solicitada na tela inicial e gravada em `api_keys.json` (via `memory/config_manager.py`). Nunca compartilhe nem publique esse arquivo.
 
-O servidor remoto fica desativado até que o usuário abra **Acesso remoto** no JARVIS e solicite o pareamento. A conexão exige um código temporário ou QR e um token de sessão; o navegador pede permissão própria para usar o microfone. O JARVIS não libera uma sessão remota sem esse pareamento explícito.
+O sistema também oferece uma arquitetura modular (`providers/`) com modo em cadeia local/alternativa:
+- **LLM:** provedores compatíveis com API OpenAI (Ollama, LM Studio, llama.cpp, vLLM, Jan, MiniMax, Groq, OpenAI, DeepSeek, Mistral, xAI, OpenRouter, Together, Cerebras ou endpoint customizado).
+- **STT (Fala para Texto):** Whisper local, Groq Whisper ou OpenAI Whisper.
+- **TTS (Texto para Fala):** Piper local, vozes nativas do sistema operacional ou ElevenLabs.
 
-O acesso pelo celular pode exigir autorização do Firewall do Windows ou do firewall do sistema. O JARVIS apresenta essa solicitação quando o recurso remoto é aberto. Recusar mantém o painel remoto inacessível e não deve alterar outras funções. HTTP simples não criptografa o tráfego; para HTTPS, configure `dashboard_https` em `config/api_keys.json` e instale `cryptography`.
+## Acesso Remoto, Segurança e Privacidade
 
-Ao listar ou ler uma pasta protegida, o JARVIS abre uma tela própria com o caminho, o motivo e os limites do pedido. A autorização exige clique em **Permitir leitura por 10 min**; **Cancelar**, fechar a tela ou deixar o prazo de 15 segundos vencer não libera o acesso. O escopo é somente leitura para a pasta escolhida e suas subpastas, expira automaticamente e não fica salvo entre execuções. O JARVIS não contorna permissões do Windows. Resultados protegidos ficam no painel local e não são enviados ao provedor de IA. Ferramentas de análise externa ou de alteração continuam bloqueadas nesse caminho.
+- **Acesso remoto desativado por padrão:** o servidor Web local só inicia quando o usuário abre **Acesso remoto** e solicita pareamento com código/QR e token de sessão. Para HTTPS, habilite TLS e `cryptography`.
+- **Autorização explícita por ação:** ações sensíveis, envios de mensagens, alterações destrutivas e gravação de tela exibem cartão de confirmação com detalhes claros.
+- **Pastas protegidas:** listagem/leitura fora das áreas permitidas abre confirmação temporária (10 minutos, expira em 15 segundos sem resposta, somente leitura e resultado mantido apenas no painel local).
+- **Bloqueio de entrada (`core/inputlock.py`):** suporte a PIN de desbloqueio e bloqueio até confirmação do usuário.
+- **Privacidade:** áudio enviado ao Gemini Live trafega apenas durante sessão ativa com esse provedor; chaves ficam armazenadas apenas localmente no dispositivo do usuário.
 
-O áudio enviado ao Gemini Live sai do computador enquanto essa sessão estiver ativa. No modo local, o processamento depende dos provedores instalados e configurados. As chaves externas são armazenadas localmente em texto simples dentro do arquivo de configuração, portanto proteja sua conta de usuário e não compartilhe esse arquivo.
-
-## Calendário e notificações externas
-
-Lembretes e rotinas do JARVIS são recursos locais. Esta distribuição não inclui conexão pronta com Google Calendar, Outlook Calendar, caixas de e-mail, WhatsApp ou Telegram. A sincronização dessas contas exige uma extensão compatível, as credenciais OAuth ou chaves exigidas pelo serviço e a autorização do usuário.
-
-## Uso
-
-- As configurações, o nome do assistente e os rótulos da interface podem ser ajustados nos painéis do aplicativo.
-- Os gráficos mostram medições locais; não representam dados de um serviço remoto.
-- A lista de aplicativos depende das permissões e APIs disponíveis no sistema operacional.
-- A palavra de ativação local é opcional e pode ser instalada no painel de configurações.
-- As rotinas, lembretes, histórico e preferências ficam neste computador.
-
-## Verificações
-
-Verifique a sintaxe Python com `python -m compileall -q .`. A suíte completa de provedores pode baixar arquivos de voz e ler ou gravar configurações locais; execute-a em uma cópia isolada do projeto e sem credenciais reais.
-
-## Estrutura do projeto
+## Estrutura do Projeto
 
 | Pasta ou arquivo | Finalidade |
 |---|---|
-| `main.py` | Inicialização, áudio, conversa e ciclo principal |
-| `gui/` | Janela, núcleo JARVIS, painéis, temas e sobreposições |
-| `actions/` | Ações para sistema, janelas, pesquisa e arquivos |
-| `core/` | Áudio, provedores, segurança, tarefas, extensões e ferramentas |
-| `providers/` | Adaptadores opcionais de modelos e áudio |
-| `dashboard/` | Painel remoto para celular e arquivos estáticos |
-| `plugins/` | Extensões instaladas pelo usuário |
-| `locales/` | Frases traduzidas e nomes de idiomas |
-| `memory/` | Gerenciamento das preferências e da memória local |
-| `config/` | Configuração local, chaves e certificados; não compartilhar |
+| `main.py` | Inicialização, áudio, fila de turnos, conversa e ciclo principal |
+| `ui.py` e `gui/` | Janela Qt, HUD holográfico, painéis, temas, atualização e confirmações |
+| `actions/` | 24 ações nativas para sistema, arquivos, pesquisa, mídia, código e automação |
+| `core/` | Fila de fala (`speech_queue.py`), atualizador (`updater.py`), áudio, caminhos, segurança e tarefas |
+| `providers/` | Adaptadores opcionais de LLM, STT e TTS e motor em cadeia |
+| `dashboard/` | Painel remoto Web para celular |
+| `plugins/` | Extensões modulares adicionadas pelo usuário |
+| `agents/` | Perfis de agentes para tarefas em segundo plano |
+| `locales/` | Traduções e idiomas de fala suportados |
+| `memory/` | Gerenciamento thread-safe de preferências e memória persistente |
+| `download/` | Documentação completa de uso e histórico de versões para distribuição |
+| `JARVIS.spec` | Especificação PyInstaller para geração do executável Windows |
 
-## Créditos e licenças
+## Verificações
 
-O projeto JARVIS é criado e mantido por **JefersonPc**. Dependências, modelos e ativos de terceiros mantêm seus respectivos avisos de autoria e licença nos arquivos `LICENSE`, `NOTICE` e documentos correspondentes. Esses avisos legais são mantidos no idioma original quando necessário para preservar a atribuição e os termos da licença.
+Verifique a sintaxe Python com `python -m compileall -q .` e execute a suíte de regressão em `providers/_tests.py` em ambiente isolado (sem credenciais pessoais).
+
+## Créditos e Licenças
+
+O projeto **JARVIS** é criado e mantido por **JefersonPc**. Dependências, modelos e ativos de terceiros mantêm seus respectivos avisos de autoria e licença nos documentos correspondentes.
