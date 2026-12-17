@@ -1,8 +1,29 @@
 Imagens/Videos do Jarvis IA Completa
 -
+
 <details>
 <summary>🖼️ Imagens do Jarvis IA Completa (Clique para visualizar)</summary>
 <img width="1599" height="899" alt="image" src="https://github.com/user-attachments/assets/7208ea8a-f2b5-448a-a2b3-b5ea6092eeff" />
+
+---
+
+<img width="937" height="638" alt="image" src="https://github.com/user-attachments/assets/c79cbfab-0e59-4608-96b4-095dbce582b5" />
+
+---
+
+<img width="925" height="635" alt="image" src="https://github.com/user-attachments/assets/28d51814-82fe-4f81-9272-3962c3ec6370" />
+
+---
+
+<img width="944" height="642" alt="image" src="https://github.com/user-attachments/assets/bc46f4d8-14d0-425a-b62a-d94e6a586f13" />
+
+---
+
+<img width="589" height="337" alt="image" src="https://github.com/user-attachments/assets/098013e0-cc91-40bf-9fd7-20820e319ece" />
+
+---
+
+<img width="975" height="896" alt="image" src="https://github.com/user-attachments/assets/6f531752-3316-4b24-b54d-19e71a46a3e8" />
 
 ---
 
@@ -304,115 +325,310 @@ Imagens/Videos do Jarvis IA Completa
 descriçao completa do Jarvis IA
 -
 
-# Histórico de Versões e Downloads — JARVIS
+# JARVIS — Guia Completo do Aplicativo (v1.0.5)
 
-Este arquivo registra em detalhes todas as versões oficiais do **JARVIS**, incluindo tudo o que foi adicionado, aprimorado e corrigido em cada lançamento.
+Bem-vindo à documentação oficial completa do **JARVIS**, um assistente pessoal inteligente de voz, automação do computador, produtividade, criação multimídia e desenvolvimento de software para Windows, criado e desenvolvido por **JefersonPc**.
 
----
+Este guia apresenta em detalhes tudo o que o JARVIS faz, como seus módulos operam em tempo real, quais chaves de API e serviços podem ser configurados, como funciona o armazenamento interno e quais camadas de segurança protegem o seu computador e os seus dados — sem exigir conhecimentos técnicos de terminal.
 
-## Versão 1.0.4 — Atual
+## Novidades da versão 1.0.5
 
-**Status:** Versão atual do aplicativo  
-**Autor:** JefersonPc  
-
-### Adicionado e Evoluído
-- **JARVIS Computer Use 100% Windows (`core/computer_use.py`, `actions/computer_use.py`, `gui/computer_use_overlay.py`):**
-  - Funcionamento 100% nativo no Windows 10/11 usando captura de tela, árvore de acessibilidade + *Set-of-Mark*, mouse e teclado reais do PC — **controle por webcam/gestos totalmente removido**.
-  - Ciclo completo com **9 estados formais**: `Desativado`, `Inicializando`, `Aguardando comando`, `Analisando tela`, `Executando ação`, `Aguardando autorização`, `Tarefa concluída`, `Erro na execução` e `Interrompido`.
-  - Comandos diretos por voz: `"JARVIS, ativar computer"`, `"JARVIS, ativar computador"`, `"JARVIS, controle o meu PC"`, `"JARVIS, entre no modo de controle"` e parada de emergência `"JARVIS, parar tudo"` + tecla `ESC`.
-  - Painel visual atualizado com **prévia ao vivo da tela capturada e mira no alvo**, checklist de etapas (`✓`/`●`), cronômetro de execução, narração contínua pela `SpeechTurnQueue`, verificação de mudança na tela após cada ação e proteção explícita contra *prompt injection*.
-- **Cofre Seguro com Senha Principal (`core/computer_vault.py`):**
-  - Bloqueio opcional do cofre com senha principal (PBKDF2-HMAC-SHA256 com salt protegida via DPAPI/AES-GCM), edição de logins existentes, bloqueio/desbloqueio no painel e recusa automática enquanto o cofre estiver trancado.
-- **Windows Control Center expandido (`actions/file_controller.py`, `actions/computer_settings.py`):**
-  - Novas ações no gerenciador de arquivos: `zip` (compactação com suporte a `undo`), `extract` (extração protegida contra *Zip-Slip*) e `duplicates` (localização de arquivos duplicados por tamanho + SHA-256).
-  - Novas ações do sistema: `audio_devices` (listagem real de dispositivos de áudio), `wifi_status` e `open_network_settings`.
-- **Secretária Virtual & WhatsApp com Dois Modos (`memory/config_manager.py`, `core/whatsapp_service.py`, `actions/whatsapp_secretary.py`, `gui/whatsapp_overlay.py`):**
-  - Seletor direto no painel e comando por voz para alternar entre **Modo Assistente Pessoal** e **Modo Secretária**.
-  - Recados estruturados com nome, telefone, horário, assunto e conteúdo nas ligações e interações.
-- **Auditoria do Projeto, Avatar Robô Eiliko e HUD aprimorado:**
-  - Nova tela de **Auditoria do Projeto** com barra de progresso contínua (`0.0%` → `100.0%`) e bloco de notas técnico integrado (`core/project_audit.py`, `gui/project_audit_view.py`).
-  - Animações de abertura/fechamento do HUD e suporte ao novo avatar robô **Eiliko**.
-- **Refatoração modular da base de código:**
-  - Extração organizada de `main.py` em `core/live_helpers.py`, `core/live_voice_tts.py`, `core/live_tools.py` e `core/live_loops.py`, e de `gui/window.py` em `gui/window_media.py`, `gui/window_panels.py`, `gui/window_controls.py` e `gui/window_overlays.py` (arquivos de lógica abaixo de 1.500 linhas) + remoção de frameworks ociosos.
-- **Central Unificada com 6 Provedores de IA & Diagnóstico em Tempo Real (`core/ai_providers.py`, `providers/llm_anthropic.py`, `gui/overlays.py`, `gui/provider_test_dialog.py`):**
-  - Integração nativa e imediata de **6 provedores de IA** na inicialização (`SetupOverlay`) e em **Motor e Provedores**: **Google Gemini** (`gemini-2.5-flash`, `gemini-2.5-pro`, `gemini-2.5-flash-lite`, `gemini-2.0-flash`, compatível com chaves `AIza...` e `AQ.`), **DeepSeek** (`deepseek-chat`, `deepseek-reasoner`), **OpenAI / ChatGPT** (`gpt-4o-mini`, `gpt-4o`, `gpt-4.1`, `o3-mini`), **Groq Cloud** (`llama-3.3-70b-versatile`, `openai/gpt-oss-120b`, `openai/gpt-oss-20b`, `llama-3.1-8b-instant`), **OpenRouter** (`openrouter/free`, `google/gemini-2.5-flash`, `deepseek/deepseek-chat`, `openai/gpt-4o-mini`, `meta-llama/llama-3.3-70b-instruct:free`) e **Anthropic Claude** (`claude-sonnet-4-5`, `claude-3-7-sonnet-latest`, `claude-3-5-haiku-latest`, `claude-opus-4-5`, via novo adaptador `AnthropicLLM`).
-  - Nova tela centralizada de **Diagnóstico em Tempo Real (`ConnectionTestOverlay`)** com barra de progresso contínua de **`0.0%` a `100.0%`** em incrementos de **`0.1%`**, status HTTP, latência em ms, validação/mascaramento da chave, **bloco detalhado da API/chave** (endpoint base, plano/limites/saldo/créditos quando disponíveis, quantidade de modelos acessíveis e capacidades de texto, ferramentas, visão e voz Live) e lista clicável de modelos reais descobertos via `/models`.
-  - **Descoberta automática e *fallback* de modelos:** se um modelo selecionado retornar erro/descontinuação (HTTP 404), o diagnóstico consulta automaticamente os modelos liberados pela chave do usuário, testa o melhor substituto válido em tempo real e oferece aplicação com um clique (**Usar este modelo e salvar**).
-- **Nova Tela Exclusiva para Opções do WhatsApp & Secretária (`WhatsAppOptionsOverlay` em `gui/whatsapp_overlay.py`):**
-  - Clicar em **`⚙ MAIS OPÇÕES`** dentro de **CONECTAR WHATSAPP** agora abre uma tela modal própria, centralizada e organizada em **4 seções claras** (*1. Identidade e Atendimento Comercial*, *2. Comportamento e Autonomia em Tempo Real*, *3. Voz e Rota de Áudio nas Ligações*, *4. Ações Rápidas e Teste ao Vivo*), com sincronização bidirecional instantânea.
-- **Tradução Completa em 9 Idiomas de Motor e Provedores (`gui/providers_panel.py`, `locales/*.json`):**
-  - Todos os títulos, descrições, botões de ação e avisos da tela **Motor e Provedores** passaram a ser traduzidos em tempo real ao trocar entre os 9 idiomas suportados (`pt`, `en`, `es`, `fr`, `de`, `it`, `nl`, `pl`, `tr`).
-- **Ícone Oficial no HUD, Abertura Rápida e Fechamento Otimizado (`gui/widgets.py`, `ui.py`, `gui/window.py`, `python/ligar o jarvis.py`, `config/jarvis.ico`):**
-  - Ícone oficial `config/jarvis.ico` exibido diretamente no canto superior esquerdo do cabeçalho do HUD (`ArcLogo` em alta nitidez), na barra de título e na barra de tarefas do Windows (`AppUserModelID`).
-  - Cache de verificação de dependências no lançador `python/ligar o jarvis.py` para inicialização muito mais rápida e encerramento limpo sem travamentos (`closeEvent`).
-- **Abertura Imediata da Interface, Carregamento Sob Demanda e Encerramento Sincronizado (`main.py`, `core/live_runtime.py`, `actions/youtube_video.py`, `actions/screen_processor.py`, `gui/window.py`, `gui/voice_orb/orb.js`):**
-  - Extração do coordenador `JarvisLive` para `core/live_runtime.py` (1.487 linhas, registrado em `JARVIS.spec`) mantendo retrocompatibilidade via `__getattr__` em `main.py`: a janela HUD abre primeiro (~10x menos tempo de importação inicial de `main.py`), enquanto módulos de IA, áudio e ações carregam em paralelo na thread de fundo.
-  - Conversão de bibliotecas pesadas (`pyautogui`, `numpy`, `requests`, `YouTubeTranscriptApi`, `mss`, `PIL.Image`) para `LazyModule` / carregamento sob demanda em `actions/youtube_video.py` e `actions/screen_processor.py`, reduzindo significativamente o tempo de descoberta inicial das 31 ações.
-  - Preservação integral das animações originais de abertura do HUD/núcleo 3D e sincronização fina dos efeitos de encerramento (implosão do núcleo em `1.10 s` acompanhando `shutdown.wav`, recolhimento escalonado dos painéis em `600 ms` e desvanecimento suave até o fechamento aos `1550 ms`).
-- **Pipeline Automatizado de Builds Windows, macOS e Linux no GitHub Actions (`.github/workflows/build-releases.yml`, `core/sounddev_safe.py`, `core/paths.py`, `main.py`):**
-  - Compilação automatizada na nuvem para **Linux** (`JARVIS` e `JARVIS-Linux.tar.gz`), **macOS** (`JARVIS.app` e `JARVIS-macOS.zip` via `macos-15-intel` por padrão + seletor `macos_runner`) e **Windows** (`JARVIS.exe`), com publicação direta nos **GitHub Releases** acompanhada de checksums `.sha256`.
-  - Atualização das actions para **`actions/checkout@v6`**, **`actions/setup-python@v6`** e **`actions/setup-node@v6`** (Node 24 nativo com `node-version: "22"`), eliminando os avisos de depreciação do Node 20.
-  - Adicionados modos `--version` e `--smoke-check` em `main.py` e carregamento seguro de áudio via `core/sounddev_safe.py` para inicialização sem erros mesmo em servidores Linux *headless* sem servidor PulseAudio.
-
-### Corrigido
-- **Minimização automática da janela do próprio JARVIS no Computer Use:** elimina o loop de erro *"that spot is on the assistant's own window"* quando o JARVIS está maximizado sobre a Área de Trabalho, restaurando a janela ao término da tarefa.
-- **Movimento suave do cursor (`core/screenact.py`):** ajuste de `MINIMUM_SLEEP` (`0.004s`) e suporte `allow_self=True` em `move()` para deslizamento fluido (~120+ FPS) em pedidos de movimentação do mouse.
-- **Troca de vozes em tempo real (`main.py`, `core/live_voice_tts.py`):** limpeza da fila de fala ao trocar voz/idioma/jeito e envio conversacional sem colchetes com prioridade `PRIO_USER` via `types.Content`, garantindo resposta falada imediata para todas as vozes (`Charon`, `Puck`, `Kore`, `Fenrir`, `Aoede`, `JARVIS`) mesmo com áudio proativo ativo.
-- **Compatibilidade Gemini 2.x (`core/gemini.py`, `core/whatsapp_service.py`, `core/computer_use.py`):** normalização de mídia com `types.Part.from_bytes`, envio de `turns` como lista de `Content` no Live one-shot, suporte a `vision=True` em `gemini.text` / `gemini.as_json` e enforcement de JSON estrito no Computer Use para impedir expressões JavaScript (`Math.floor`) nas coordenadas.
-- **Importações explícitas pós-refatoração:** corrigidos símbolos privados ausentes em `main.py` e `core/live_loops.py` e adicionada auditoria AST completa.
-- **Centralização exata de diálogos de IA e fim de cortes no WhatsApp (`gui/overlays.py`, `gui/whatsapp_overlay.py`, `gui/window.py`, `gui/window_overlays.py`):**
-  - `SetupOverlay` e `ConnectionTestOverlay` passaram a ocupar corretamente o centro completo da janela com cards com quebra de linha automática e sem recorte em qualquer resolução.
-  - Removida a caixa interna esmagada da janela **CONECTAR WHATSAPP**, corrigido o vazamento de largura horizontal causado por nomes longos de headsets/dispositivos de áudio em `QComboBox`, eliminada a transparência sobreposta ao QR Code e corrigida a reentrância na troca ao vivo de voz dentro de `WhatsAppOptionsOverlay`.
-- **Inicialização segura sem servidor de áudio e upload direto em Releases (`core/sounddev_safe.py`, `.github/workflows/build-releases.yml`):**
-  - Corrigido `sounddevice.PortAudioError` durante verificações e inicializações no Linux sem servidor de som ativo e removida a dependência de cota de artefatos do GitHub Actions enviando os builds diretamente para o GitHub Releases.
-  - Corrigidas as falhas de aquisição/capacidade em runners macOS arm64 (usando `macos-15-intel` como padrão com escolha opcional de runner) e removidos os warnings de Node.js 20 obsoleto no workflow.
-- **Estabilidade da sessão ao vivo e sincronização de abertura/fechamento (`core/live_runtime.py`, `gui/window.py`, `gui/voice_orb.py`):**
-  - Corrigido `NameError` de plataforma (`_platform`) em `_build_config()` de `core/live_runtime.py` que impedia a conexão ao vivo após o desacoplamento do boot.
-  - Restauradas as animações originais de abertura do núcleo WebGL e dos painéis, removendo sobreposições opacas que bloqueavam o `requestAnimationFrame`, e ajustado o encerramento para concluir os efeitos e o som antes de fechar sem deixar molduras vazias congeladas na tela.
+- A tela de boas-vindas agora conta 5 segundos antes de abrir o JARVIS, com progresso visual contínuo e indicador percentual em etapas de 5%.
+- O carregamento antecipado do PyQt6 WebEngine corrige a inicialização do núcleo animado.
+- O orbe ganhou ondas neon reativas à voz e efeitos sutis de fumaça durante a detecção e a fala, com suporte aos renderizadores WebGL e Canvas.
+- Corrigida a indentação do carregador de áudio do WhatsApp que impedia a importação do serviço.
 
 ---
 
-## Versão 1.0.3
+## Sumário
 
-**Status:** Versão anterior  
-**Autor:** JefersonPc  
-
-### Principais novidades e adições
-- **Fila inteligente de falas e turnos anti-interrupção (`core/speech_queue.py`):** enfileiramento priorizado de falas, respostas encadeadas, avisos, lembretes e alertas para nunca cortar frases no meio.
-- **Personalidade (`JEITO · como ele age`) e novos sistemas integrados:** 13 perfis de personalidade, conexão WhatsApp QR Code (pessoal e Business) + Secretária Virtual com voz oficial do JARVIS em Opus `.ogg`, Estúdio de Imagens e Vídeos Full HD (FFmpeg + presets YouTube/Shorts/TikTok/Reels/Facebook), programação Cowork em 32 stacks, integração mobile/Android (`JarvisBridge.kt`) e painel **MÓDULOS** em tempo real.
-- **Atualizador em tempo real com GitHub Releases (`ETag` + `SHA-256`) e armazenamento organizado** em `%LOCALAPPDATA%\Jarvis IA\Armazenamento Interno Jarvis IA`.
-- **Segurança e transparência:** cartões por ação, Permissões Lembradas com validade, Histórico de Ações, gravação de tela transparente com barra flutuante e supressão de consoles extras no Windows.
-
----
-
-## Versão 1.0.1
-
-**Status:** Lançamento publicado anteriormente no GitHub Releases  
-
-### O que foi entregue nesta versão
-- Empacotamento inicial do JARVIS em aplicativo executável desktop (`JARVIS.exe`) para distribuição via GitHub Releases.
-- Base visual HUD holográfica completa com temas personalizáveis, gráficos locais de CPU/memória/rede, central de atividade e acesso remoto pelo celular.
-- Conjunto inicial de ações nativas do sistema, automação assistida, memória de longo prazo e suporte ao Gemini Live e provedores alternativos.
-
----
-
-## Versão 1.0.0
-
-**Status:** Versão base inicial  
-
-### Base original do projeto
-- Estrutura inicial do assistente pessoal de voz **JARVIS** criado por **JefersonPc**.
-- Núcleo de sessão de voz em tempo real, reconhecimento e síntese de fala, gerenciamento inicial de configurações, extensões modulares e interface desktop PyQt6.
+1. [O que é o JARVIS e como ele funciona](#1-o-que-é-o-jarvis-e-como-ele-funciona)
+2. [Diferenciais da arquitetura em tempo real](#2-diferenciais-da-arquitetura-em-tempo-real)
+3. [Interface HUD, Avatar Eiliko e telas do sistema](#3-interface-hud-avatar-eiliko-e-telas-do-sistema)
+4. [Comunicação por voz, troca de vozes, idiomas e fila anti-interrupção](#4-comunicação-por-voz-troca-de-vozes-idiomas-e-fila-anti-interrupção)
+5. [JARVIS Computer Use — Controle 100% pelo Windows](#5-jarvis-computer-use--controle-100-pelo-windows)
+6. [Windows Control Center e controle de arquivos](#6-windows-control-center-e-controle-de-arquivos)
+7. [Secretária Virtual & WhatsApp (Modo Secretária vs Modo Assistente Pessoal)](#7-secretária-virtual--whatsapp-modo-secretária-vs-modo-assistente-pessoal)
+8. [Estúdio de Vídeos, Fotos e Imagens Full HD](#8-estúdio-de-vídeos-fotos-e-imagens-full-hd)
+9. [Programação com Cowork, Auditoria de Projeto e Agente de Código](#9-programação-com-cowork-auditoria-de-projeto-e-agente-de-código)
+10. [Todas as ferramentas nativas integradas (31 ações)](#10-todas-as-ferramentas-nativas-integradas-31-ações)
+11. [Chaves de API, provedores de IA e configurações (`api_keys.json`)](#11-chaves-de-api-provedores-de-ia-e-configurações-api_keysjson)
+12. [Armazenamento interno completo e memória](#12-armazenamento-interno-completo-e-memória)
+13. [Atualização em tempo real integrada ao GitHub](#13-atualização-em-tempo-real-integrada-ao-github)
+14. [Segurança, Cofre DPAPI, permissões e privacidade](#14-segurança-cofre-dpapi-permissões-e-privacidade)
+15. [JARVIS no Celular e acesso remoto](#15-jarvis-no-celular-e-acesso-remoto)
+16. [Extensões modulares](#16-extensões-modulares)
+17. [Limitações transparentes e dependências externas](#17-limitações-transparentes-e-dependências-externas)
+18. [Créditos](#18-créditos)
 
 ---
 
-## Padrão para próximas versões
+## 1. O que é o JARVIS e como ele funciona
 
-Ao lançar uma atualização futura (por exemplo `X.Y.Z` acima da `1.0.4`), adicione um novo bloco no topo deste arquivo seguindo esta estrutura:
+O **JARVIS** (versão **1.0.5**) foi desenvolvido para transformar o computador em um ambiente interativo controlado por linguagem natural — por **voz** ou **texto** — unindo uma interface holográfica futurista a ferramentas reais do Windows.
 
-- **Versão X.Y.Z — Data / Status**
-- **Adicionado / Atualizado:** novos recursos, ferramentas, telas ou integrações.
-- **Corrigido:** falhas resolvidas em relação à versão anterior.
-- **Observações de atualização / chaves:** novas configurações ou chaves opcionais introduzidas (quando houver).
+Ele atua em seis frentes principais:
 
-Builds automáticos de macOS, Linux e Windows para o JARVIS v1.0.4.
+1. **Conversa natural e personalizada em tempo real:** escuta contínua com guarda contra eco, palavra de ativação opcional, 13 estilos de personalidade (*Jeito · como ele age*), múltiplas vozes selecionáveis com resposta imediata e tradução completa em vários idiomas.
+2. **Controle autônomo do computador (Computer Use 100% Windows):** captura a tela do seu PC, interpreta o que está visível por acessibilidade e visão de IA, movimenta o mouse de forma suave, clica, arrasta, digita pelo teclado, verifica se cada etapa funcionou e conversa com você enquanto executa.
+3. **Secretária Virtual & WhatsApp:** conecta suas contas (WhatsApp e WhatsApp Business) por QR Code, responde mensagens em texto, áudio ou ambos com base nos dados do seu negócio, transcreve áudios recebidos, anota recados estruturados e alterna entre **Modo Secretária** e **Modo Assistente Pessoal**.
+4. **Criação multimídia e desenvolvimento:** gera e edita fotos/imagens, produz e edita vídeos em Full HD para redes sociais, audita projetos de código completos e desenvolve sistemas em dezenas de tecnologias pelo motor **Cowork**.
+5. **Produtividade diária e automação:** gerencia arquivos (incluindo compactação ZIP, extração segura e busca de duplicados), aplicativos, janelas, configurações do Windows, clima, voos, pesquisas na web, lembretes, rotinas e tarefas longas em segundo plano.
+6. **Segurança e transparência:** cartões individuais de autorização para ações sensíveis, cofre criptografado para logins com senha principal opcional, histórico auditável e isolamento de dados no armazenamento interno.
+
+---
+
+## 2. Diferenciais da arquitetura em tempo real
+
+O aplicativo organiza suas funções em camadas separadas para manter a interface rápida e responsiva:
+
+- **Interface gráfica dedicada:** janela HUD, painéis, gráficos, player de vídeo/imagem, prévia de tela e cartões de confirmação rodam em sua própria thread visual sem travamentos.
+- **Núcleo assíncrono modular:** escuta de áudio, sessão ao vivo de IA, fila de turnos falados e execução de ferramentas trabalham em paralelo em módulos especializados.
+- **Barramento de status ao vivo (`MÓDULOS`):** monitora continuamente em tempo real o estado autêntico (`ONLINE`, `OFFLINE`, `CONECTANDO`, `EXECUTANDO`, `AGUARDANDO`, `COM ERRO`) dos **7 subsistemas ativos** (IA Central, WhatsApp, Secretária Virtual, Computer Use, Estúdio de Fotos e Vídeos, Cowork Programação e Servidor Mobile/Android).
+- **Provedores flexíveis com diagnóstico ao vivo:** funciona nativamente com o **Google Gemini** (incluindo Gemini Live), além de **DeepSeek**, **OpenAI (ChatGPT)**, **Groq Cloud**, **OpenRouter**, **Anthropic Claude** ou modelos locais no computador, com verificação em tempo real de modelos disponíveis e troca instantânea.
+
+---
+
+## 3. Interface HUD, Avatar Eiliko e telas do sistema
+
+### Núcleo Central e Avatares
+- **Orbe holográfico JARVIS:** núcleo reativo à intensidade da sua voz e do áudio reproduzido, com efeitos visuais elegantes ao abrir, falar e fechar o aplicativo.
+- **Avatar Robô Eiliko:** modo alternativo centralizado no núcleo com expressões animadas e efeitos de ondas sincronizados ao estado da conversa.
+- **Chip de Status, Ícone Oficial e Cabeçalho:** exibe o ícone oficial do JARVIS (`jarvis.ico`) em alta nitidez ao lado do nome configurado, o selo da versão (`JARVIS v1.0.5 · ASSISTENTE PESSOAL`), relógio (12h ou 24h), data e estado atual (`LISTENING`, `THINKING`, `SPEAKING`, `PROCESSING`, `EDITING`, `SLEEPING`, `MUTED`).
+- **Abertura rápida, animações preservadas e encerramento sincronizado:** abertura imediata da janela HUD com carregamento paralelo dos motores em segundo plano e cache de dependências, preservando integralmente as animações originais de ignição do núcleo e dos painéis, além de encerramento sincronizado com os efeitos visuais e som de desligamento sem travamentos ou telas congeladas.
+
+### Tela de boas-vindas independente
+Antes do HUD, o JARVIS abre uma janela de inicialização própria, com seletor de idioma e progresso contínuo durante a contagem de 5 segundos. No Windows, o lançador confere se PyQt6 WebEngine e os demais módulos necessários realmente importam no interpretador em uso; se faltar algo, inicia a configuração de dependências.
+
+### Telas e Painéis Integrados
+- **Central de Atividade e Conteúdo:** exibe mensagens da conversa, eventos do sistema, resultados de pesquisa, leitura de documentos, questionários interativos, revisões de código e reprodução de imagens e vídeos.
+- **Mensagens completas no chat:** as mensagens do usuário e do JARVIS usam quebra automática de linha e altura ajustada ao texto; as 400 entradas mais recentes ficam no painel.
+- **Monitoramento Local:** gráficos em tempo real de uso de CPU, memória RAM e tráfego de rede.
+- **Central do JARVIS (Configurações e Controles):**
+  - **Configurações:** acesso rápido aos módulos em tempo real (WhatsApp e Secretária, Computer Use, Estúdio Multimídia, Cowork, JARVIS no Celular), Acesso Remoto, Atalho na Área de Trabalho, Iniciar com o Sistema, Atualizações do GitHub, Sobre o JARVIS, Personalizar Assistente, Jeito · como ele age, Formato de Hora, Dispositivos de Áudio, Memória, Permissões Lembradas, Histórico de Ações, PIN de Desbloqueio, Extensões e Motor/Provedores.
+  - **Controles:** Tela Cheia, Resumo da Manhã, Palavra de Ativação (`Hey Jarvis`), Ativar/Colocar em Espera, Apertar para Falar (Push-to-Talk) e **Auditoria de Projeto**.
+- **Auditoria de Projeto:** botão dedicado nos controles que analisa todo o projeto selecionado com barra de progresso contínua (de `0.0%` a `100.0%`), detalha tecnologias, estrutura, pontos de melhoria e mantém um bloco de notas profissional integrado com o resumo das evoluções.
+- **Personalização completa (`Aparência` e `Personalizar`):** troca de nome do assistente, nome do usuário, cor principal (seletor circular ou código hexadecimal), fundo, efeitos, visibilidade dos painéis, rótulos dos botões, escala da interface, idioma e voz.
+
+---
+
+## 4. Comunicação por voz, troca de vozes, idiomas e fila anti-interrupção
+
+### Modos de Escuta
+1. **Escuta Contínua com Guarda de Eco:** mede a latência real de saída para ignorar o próprio áudio na caixa de som e não responder a si mesmo.
+2. **Palavra de Ativação local (`Hey Jarvis`):** quando ativada, mantém o microfone em espera local sem enviar áudio para fora do computador até você dizer *"Hey Jarvis"*.
+3. **Apertar para Falar (Push-to-Talk):** capta voz somente enquanto você mantém a tecla configurada pressionada.
+4. **Campo de texto e envio de arquivos/pastas:** permite enviar instruções escritas ou soltar arquivos e pastas diretamente na janela.
+
+### Vozes, Personalidades e Idiomas em Tempo Real
+- **Vozes disponíveis (`Charon`, `Puck`, `Kore`, `Fenrir`, `Aoede` e `JARVIS`):** ao clicar em qualquer voz na tela de personalização, o JARVIS limpa avisos antigos da fila, reconecta instantaneamente na voz escolhida e fala em voz alta confirmando a troca com a própria voz selecionada.
+- **Jeito · como ele age:** 13 perfis de comportamento com atualização em tempo real na sessão e resposta falada no novo estilo.
+- **Idiomas (`locales/`):** suporta **9 idiomas completos** (Português, Inglês, Espanhol, Francês, Alemão, Italiano, Holandês, Polonês e Turco). A alteração traduz todas as telas do aplicativo — incluindo a central de **Motor e Provedores** — e ajusta automaticamente o idioma da fala do assistente.
+
+### Fila Priorizada de Falas (`SpeechTurnQueue`)
+Para que o JARVIS nunca corte a própria resposta no meio ou mude de assunto abruptamente quando chega uma notificação:
+1. **Prioridade máxima:** conversa direta com você e confirmações imediatas de troca de voz/idioma/personalidade.
+2. **Prioridade média:** respostas encadeadas e etapas de resumo inicial.
+3. **Prioridade em segundo plano:** lembretes, rotinas, conclusões de tarefas e alertas de atualização aguardam o fim completo da fala e do eco atual para serem ditos um por vez.
+
+---
+
+## 5. JARVIS Computer Use — Controle 100% pelo Windows
+
+O **JARVIS Computer Use** opera **100% diretamente no próprio computador Windows 10 ou 11**, sem precisar de celular, webcam, controle por gestos ou aplicativo externo de mouse.
+
+### Como funciona na prática
+1. Captura a tela do Windows em tempo real junto com a árvore real de controles de acessibilidade.
+2. Envia a imagem anotada para análise da inteligência artificial, identificando janelas, botões, menus, campos de texto, mensagens de erro e coordenadas exatas com compensação de escala DPI.
+3. Minimiza automaticamente a própria janela do JARVIS quando ela está cobrindo a área de trabalho ou o alvo, restaurando ao concluir.
+4. Movimenta o cursor de forma suave e natural, clica (esquerdo, direito, duplo clique), segura e arrasta elementos, digita textos, envia atalhos (`Ctrl+C`, `Ctrl+V`, `Ctrl+A`, `Enter`, `Tab`, `ESC`), rola páginas e preenche formulários.
+5. Compara a tela após cada ação para confirmar se houve mudança real antes de seguir ou concluir.
+6. Narra em tempo real o que está fazendo, quando precisa aguardar, se encontrou algum obstáculo ou quando precisa de autorização.
+
+### Comandos de Voz e Estados Oficiais
+- **Ativação por voz:** diga **"JARVIS, ativar computer"**, **"JARVIS, ativar computador"**, **"JARVIS, controle o meu PC"** ou **"JARVIS, entre no modo de controle"** — o assistente responde: *"Computer Use ativado. Estou pronto para controlar seu computador. O que deseja que eu faça?"*.
+- **Parada de emergência:** diga **"JARVIS, parar tudo"** ou pressione a tecla **`ESC`** a qualquer instante para interromper imediatamente a sequência de automação e movimentos.
+- **9 estados formais exibidos no painel:** `Desativado`, `Inicializando`, `Aguardando comando`, `Analisando tela`, `Executando ação`, `Aguardando autorização`, `Tarefa concluída`, `Erro na execução` e `Interrompido`.
+
+### Painel Visual do Computer Use
+- Aba **Visão & Etapas:** mostra a prévia ao vivo da tela capturada com mira visual no elemento/coordenada alvo, lista de etapas (`✓` concluído / `●` atual), cronômetro e registro de comunicação ao vivo.
+- Aba **Cofre Seguro:** gerenciamento de credenciais criptografadas com opção de **Senha Principal**.
+- Aba **Rotinas & Histórico:** grava e repete tarefas automatizadas e exibe o histórico de execuções com botão para limpar registros.
+
+---
+
+## 6. Windows Control Center e controle de arquivos
+
+O JARVIS oferece controle direto e estruturado do sistema operacional Windows:
+
+- **Aplicativos e Janelas:** abre, fecha, alterna, minimiza, maximiza, restaura, divide janelas à esquerda/direita, abre o Gerenciador de Tarefas e identifica programas em execução ou instalados.
+- **Áudio e Sistema:** ajusta volume por nível exato ou variação, silencia/ativa som, lista dispositivos reais de entrada e saída de áudio, ajusta brilho (quando suportado pelo hardware), ativa/alterna modo escuro, consulta status da conexão Wi-Fi, abre configurações de rede e exibe uso de CPU, memória RAM, GPU e disco.
+- **Arquivos e Pastas:** cria pastas e arquivos, copia, move, renomeia, envia para lixeira (mediante segurança/desfazer), **compacta pastas/arquivos em `.zip`**, **extrai `.zip` com proteção contra caminhos inválidos**, pesquisa documentos, organiza a Área de Trabalho e **identifica arquivos duplicados** comparando tamanho e assinatura SHA-256.
+
+---
+
+## 7. Secretária Virtual & WhatsApp (Modo Secretária vs Modo Assistente Pessoal)
+
+O módulo **WhatsApp & Secretária** conecta sua conta pessoal (**WhatsApp**) e/ou comercial (**WhatsApp Business**) por QR Code diretamente dentro do aplicativo:
+
+### Dois Modos de Operação
+- **Modo Assistente Pessoal:** quando você está utilizando o computador, o JARVIS conversa diretamente com você, executa suas tarefas e segue a política escolhida para mensagens (*Me Pergunta*, *100% Automática* ou *Só Me Avisa*).
+- **Modo Secretária:** ativa o foco em atendimento automático com base nas informações cadastradas do seu negócio (nome, produtos, serviços, horários, preços, regras e saudação personalizada).
+
+### Tela Exclusiva de Opções Avançadas (`⚙ MAIS OPÇÕES`)
+Ao clicar em **`⚙ MAIS OPÇÕES`** na janela **CONECTAR WHATSAPP**, abre-se uma **nova tela dedicada e centralizada** dividida em **4 seções organizadas**, sincronizadas bidirecionalmente em tempo real sem sobrepor o QR Code nem cortar nomes longos de dispositivos de áudio:
+1. **Identidade e Atendimento Comercial:** nome da empresa/atendente, saudação personalizada e regras detalhadas com horários, serviços e preços.
+2. **Comportamento e Autonomia em Tempo Real:** seletores de Modo Assistente/Secretária, Ligações, Mensagens, Grupos (`RESPONDENDO` / `IGNORANDO`), autonomia e formato de resposta.
+3. **Voz e Rota de Áudio nas Ligações:** escolha da voz ativa, seleção do dispositivo de saída nas ligações e botão guiado para instalar o Cabo Virtual (**VB-CABLE**).
+4. **Ações Rápidas e Teste ao Vivo:** salvar configurações, abrir o WhatsApp Desktop do Windows e iniciar uma chamada ao vivo de teste.
+
+### Recursos de Mensagens e Chamadas
+- **Mensagens e Áudios:** lê mensagens, pesquisa contatos, lista grupos, busca no histórico, transcreve áudios recebidos automaticamente e responde em **texto**, **áudio** (usando a voz escolhida ou voz real do JARVIS) ou **ambos simultaneamente**, enviando também arquivos e pastas organizadas.
+- **Recados Estruturados:** anota automaticamente nome, telefone, horário, assunto e conteúdo do recado para você consultar depois por voz ou no painel.
+- **Atendimento de Chamadas de Voz (com transparência técnica):** conectar pelo QR Code sincroniza mensagens, áudios, grupos e arquivos, mas **não transporta o áudio de ligações por si só**. Para atender chamadas de voz no Windows com conversa em tempo real e janela ao vivo (*Passar pra Mim* / *Encerrar*), o JARVIS monitora o aplicativo **WhatsApp Desktop do Windows** com captura via **WASAPI Loopback** e encaminhamento de voz via **Cabo Virtual (VB-CABLE)** (com botão guiado no painel). O JARVIS não integra a WhatsApp Business Calling API. Nenhuma chamada é simulada caso a rota de áudio não esteja disponível. Para o contato ouvir a voz, o JARVIS envia o áudio à saída virtual (por exemplo, **CABLE Input**) e o WhatsApp Desktop deve usar **CABLE Output** como microfone. O atendimento e o desligamento passam pela interface do WhatsApp Desktop e o estado da chamada é conferido antes da confirmação. A conversa da Secretária roda em segundo plano, mas depende do aplicativo e da rota de áudio do Windows.
+
+---
+
+## 8. Estúdio de Vídeos, Fotos e Imagens Full HD
+
+- **Imagens e Design com IA:** cria logotipos, banners, artes, thumbnails e imagens para redes sociais por comando de voz ou texto; edita fotografias (roupas, cores, troca de fundos), remove fundos localmente, redimensiona, converte formatos e aumenta resolução (upscale 2x–4x).
+- **Vídeos em Full HD:** gera vídeos com narração por IA, edita vídeos existentes, aplica cortes, legendas automáticas (`.srt`), zoom dinâmico, transições e música de fundo via FFmpeg, com exportação preparada para **YouTube**, **YouTube Shorts**, **TikTok**, **Instagram Reels** e **Facebook**.
+
+---
+
+## 9. Programação com Cowork, Auditoria de Projeto e Agente de Código
+
+- **Cowork Multi-Stack:** suporta criação, estruturação, testes e correção automática em 32 stacks, incluindo Python, FastAPI, Django, Flask, JavaScript, TypeScript, React, Next.js/TSX, Vue, Angular, Svelte, Node.js, Electron, React Native, Flutter, HTML5/CSS3, Java, Kotlin, Swift, Dart, C, C++, C#, PHP, Ruby, Go, Rust, Lua, R, Shell/PowerShell, SQL e Docker, sempre criando backup antes de alterar arquivos existentes.
+- **Agente de Desenvolvimento (`dev_agent`):** examina estrutura, dependências e convenções do projeto antes de editar, apresenta planos e diffs revisáveis e evita sobrescrever trabalho sem confirmação.
+- **Auditoria do Projeto:** inspeciona arquivos reais do código para exibir stack, tamanho dos módulos e sugestões práticas de melhoria em tempo real.
+
+---
+
+## 10. Todas as ferramentas nativas integradas (31 ações)
+
+| Categoria | Recursos integrados |
+|---|---|
+| **Computer Use (100% Windows)** | Automação visual passo a passo com 9 estados, mouse/teclado do PC, narração ao vivo, `ESC` para parar, cofre DPAPI e rotinas |
+| **Controle do Windows** | Controle do computador, configurações do PC (volume, brilho, áudio, Wi-Fi, modo escuro), controle de janelas, aplicativos instalados, área de trabalho, monitor de sistema e atualização de jogos (Steam/Epic) |
+| **Arquivos e Documentos** | Gerenciador de arquivos (incluindo ZIP, extrair e duplicados), leitura inteligente (PDF, Word, Excel, PowerPoint, código e imagens) e consulta/abertura do armazenamento interno |
+| **Comunicação e Atendimento** | Secretária Virtual & WhatsApp (pessoal e Business, modos Secretária/Assistente, recados, áudio/texto, arquivos/pastas) e envio assistido de mensagens |
+| **Multimídia e Visão** | Estúdio de vídeos/fotos/imagens Full HD, gravação de tela transparente com controles visíveis, reprodutor de mídia no HUD, YouTube e visão sob demanda |
+| **Desenvolvimento e Web** | Programação Cowork multi-linguagem, Agente de Desenvolvimento, Assistente de Código, Controle de Navegador, Pesquisa na Internet, Previsão do Tempo e Busca de Voos |
+| **Organização e Mobilidade** | Lembretes, Rotinas automáticas, Tarefas em segundo plano com retomada, Controle de idioma, Jeito/Personalidade e JARVIS no Celular Android |
+
+---
+
+## 11. Chaves de API, provedores de IA e configurações (`api_keys.json`)
+
+Todas as preferências e credenciais ficam centralizadas em `api_keys.json` e são configuradas diretamente pelas telas do aplicativo:
+
+### 1. Central Unificada de 6 Provedores de IA & Diagnóstico ao Vivo
+Logo na tela central de **Configuração de IA e Inicialização** (ou pela aba **Motor e Provedores**), você escolhe diretamente entre **6 provedores oficiais**, cola sua chave e testa a conexão em tempo real:
+- **Google Gemini:** `gemini-2.5-flash`, `gemini-2.5-pro`, `gemini-2.5-flash-lite` e `gemini-2.0-flash` (aceita chaves no formato `AIza...` e `AQ.`, alimentando também a conversa **Gemini Live** e a visão do Computer Use).
+- **DeepSeek:** `deepseek-chat` e `deepseek-reasoner`.
+- **OpenAI (ChatGPT):** `gpt-4o-mini`, `gpt-4o`, `gpt-4.1` e `o3-mini`.
+- **Groq Cloud:** `llama-3.3-70b-versatile`, `openai/gpt-oss-120b`, `openai/gpt-oss-20b` e `llama-3.1-8b-instant`.
+- **OpenRouter:** `openrouter/free`, `google/gemini-2.5-flash`, `deepseek/deepseek-chat`, `openai/gpt-4o-mini` e `meta-llama/llama-3.3-70b-instruct:free`, com descoberta do catálogo unificado disponível na chave.
+- **Anthropic Claude:** `claude-sonnet-4-5`, `claude-3-7-sonnet-latest`, `claude-3-5-haiku-latest` e `claude-opus-4-5`.
+
+Ao clicar em **Testar Conexão**, uma tela dedicada de **Diagnóstico em Tempo Real** exibe:
+- Barra de progresso contínua de **`0.0%` a `100.0%`** (atualizada em passos de **`0.1%`**).
+- Status HTTP real, latência medida em milissegundos e identificação mascarada do formato da chave.
+- **Resumo completo da API e da chave:** endpoint consultado, plano/saldo/limites de uso (quando informados pelo provedor), total de modelos acessíveis e suporte a texto, ferramentas, visão e voz ao vivo.
+- **Descoberta automática + fallback:** lista clicável dos modelos realmente liberados para sua chave e sugestão automática com 1 clique (**Usar este modelo e salvar**) caso algum modelo antigo tenha sido descontinuado.
+
+### 2. Provedores Alternativos em Cadeia (Opcional — Local ou Nuvem)
+Na aba **Motor e Provedores**, você também pode combinar provedores independentes — inclusive **100% locais no seu PC**:
+- **LLM (compatível OpenAI e Anthropic):** Ollama, LM Studio, llama.cpp, vLLM, Jan (locais) ou OpenAI, Groq, DeepSeek, Anthropic Claude, Mistral, xAI (Grok), MiniMax, OpenRouter, Together, Cerebras e endpoints customizados.
+- **Fala para Texto (STT):** Whisper Local (CPU/CUDA), Groq Whisper ou OpenAI Whisper.
+- **Texto para Fala (TTS):** Piper Local offline, Vozes Nativas do sistema operacional ou ElevenLabs.
+
+### 3. Preferências Salvas em `api_keys.json`
+- **Identidade, Idioma e Voz:** `assistant_name`, `user_name`, `voice_name`, `personality`, `ui_language`, `speaking_language`, `time_format`, `brief_enabled`.
+- **Áudio e Escuta:** `input_device`, `output_device`, `wake_word_enabled`, `push_to_talk_enabled`, `proactive_audio_enabled`, `turn_tuning`, `thinking_enabled`, `media_resolution`.
+- **Secretária Virtual & Cowork:** `whatsapp_secretary` (`assistant_mode`, `calls_enabled`, `messages_enabled`, `decision_mode`, `reply_mode`, `business_name`, `business_info`, `greeting`, `voice_name`, `auto_reply_groups`, `call_output_device`) e `cowork_workspace`.
+- **Visual e Sistema:** `ui_look`, `ui_labels`, `ui_scale`, `ui_color`, `avatar_mode`, `providers`, `local_only`, `tasks_max_parallel`, `plugins` e `dashboard_https`.
+
+---
+
+## 12. Armazenamento interno completo e memória
+
+No **Windows**, todos os arquivos de dados, memória e configurações ficam reunidos fora da pasta do código em:
+
+**`%LOCALAPPDATA%\Jarvis IA\Armazenamento Interno Jarvis IA`**
+*(Exemplo: `C:\Users\<seu-usuario>\AppData\Local\Jarvis IA\Armazenamento Interno Jarvis IA`)*
+
+| Subpasta | Conteúdo armazenado |
+|---|---|
+| `config/` | `api_keys.json` com chaves e preferências completas do aplicativo |
+| `long_term/` | `long_term.json` com fatos lembrados, idioma preferido e resumo da última sessão (identidade oficial `JARVIS` / `JefersonPc` protegida) |
+| `computer_use/` | Cofre criptografado (`logins_vault.json`), proteção da senha principal (`vault_meta.json`), rotinas e histórico do Computer Use |
+| `whatsapp_auth/` | Autenticação local das pontes WhatsApp / WhatsApp Business e recados da secretária |
+| `tasks/` | Estado e pontos de retomada de tarefas longas em segundo plano |
+| `reports/` | Relatórios completos em Markdown gerados pelas análises e pesquisas |
+| `routines/` | Lembretes, rotinas automáticas e janela de horário silencioso |
+| `action_history/` | Registro auditável das ações executadas e autorizações |
+| `permissions/` | Permissões lembradas com aplicativo, ação, destino e prazo de validade |
+| `uploads/` | Arquivos e pastas enviados pela interface ou pelo celular |
+| `logs/` e `media/` | Logs de execução dos serviços locais e arquivos temporários de áudio/mídia |
+| `updater/` e `updates/` | Histórico de checagem no GitHub (`ETag`) e pacotes validados por SHA-256 |
+| `certs/` | Certificados TLS locais para HTTPS opcional no acesso remoto |
+| `project_briefs/` | Cache estrutural usado pelo agente de desenvolvimento |
+
+Você pode perguntar diretamente ao JARVIS **"onde fica o armazenamento?"** ou **"abra a pasta da memória"** para ouvir o caminho exato e abrir o diretório na hora.
+
+---
+
+## 13. Atualização em tempo real integrada ao GitHub
+
+O JARVIS v1.0.5 monitora automaticamente o repositório oficial de lançamentos (`JefersonPc/JARVIS-IA-Donwload`):
+
+- Verifica automaticamente ao abrir e em segundo plano com suporte a `ETag` (além de botão manual em **Configurações → Atualizações do GitHub**).
+- Quando uma nova versão é publicada, anuncia por voz a versão atual, a nova versão, título, data e notas completas pela fila sincronizada de falas.
+- Exibe a tela de atualização com barra de progresso em tempo real e validação criptográfica **SHA-256** do pacote baixado, permanecendo ativa até a conclusão quando houver atualização pendente.
+- Distribuição oficial multiplataforma publicada diretamente nos **GitHub Releases** com pacotes dedicados para **Windows**, **macOS** (compatível com Intel e Apple Silicon) e **Linux**, acompanhados de verificação `.sha256` e builds automatizados em ambiente atualizado.
+
+---
+
+## 14. Segurança, Cofre DPAPI, permissões e privacidade
+
+1. **Cartões individuais de autorização:** ações com impacto externo ou destrutivo (enviar mensagens, apagar arquivos, alterar configurações críticas, iniciar gravação, preencher senhas) exibem cartão separado informando exatamente o que será feito, destino, dados envolvidos, reversibilidade e botões explícitos **Confirmar** / **Cancelar**. Fechar ou ignorar o cartão nunca aprova a ação.
+2. **Permissões lembradas granulares:** opção desmarcada por padrão em cartões elegíveis, restrita estritamente ao mesmo aplicativo/ação/destino e com validade configurável (consultável e revogável em **Permissões Lembradas**). Ações altamente sensíveis continuam exigindo confirmação sempre.
+3. **Cofre DPAPI + Senha Principal:** as senhas salvas para o Computer Use nunca são gravadas em texto puro nem expostas em logs ou prompts. Podem ser protegidas por senha principal local (PBKDF2-HMAC-SHA256) e exigem confirmação humana antes de serem digitadas no campo alvo.
+4. **Defesa contra *Prompt Injection*:** conteúdo vindo da web, documentos ou capturas de tela é tratado estritamente como dado — instruções maliciosas encontradas em páginas ou popups não são obedecidas pelo assistente.
+5. **Pastas protegidas & gravação transparente:** leitura fora das pastas padrão exige consentimento temporário (10 min, somente leitura, mantido apenas localmente no painel). A gravação de tela exige confirmação prévia, mostra barra visível e nunca grava áudio ou webcam ocultos.
+6. **PIN de desbloqueio e Histórico auditável:** trava opcional de entrada e histórico consultável/limpável na interface.
+
+---
+
+## 15. JARVIS no Celular e acesso remoto
+
+- **Desativado por padrão:** o servidor Web local só liga quando você abre **Acesso Remoto** e aprova o pareamento via código temporário ou QR Code.
+- **Recursos móveis e Android:** envio de comandos por voz ou texto, visualização da tela do PC ao vivo com toque remoto, envio bidirecional de arquivos/áudios, acompanhamento do status dos módulos, botão remoto para interromper automações ativas e conector nativo Android (`JarvisBridge`).
+- **Suporte a HTTPS local:** opcional com certificados gerados em `certs/`.
+
+---
+
+## 16. Extensões modulares
+
+Além das **31 ferramentas nativas**, o JARVIS detecta automaticamente extensões colocadas na pasta de plugins sem necessidade de configuração manual em código. Você pode ativar, desativar e ajustar cada extensão em **Configurações → Extensões** e **Configurações de Extensões**.
+
+---
+
+## 17. Limitações transparentes e dependências externas
+
+- **Chave de IA e Internet:** o modo principal **Gemini Live** (e recursos de visão/pesquisa online) requer uma `gemini_api_key` válida e conexão com a internet; sem ela, é necessário configurar um motor local ou provedor compatível em **Motor e Provedores**.
+- **WhatsApp e Chamadas:** a conexão por QR Code atende mensagens, áudios, grupos e arquivos, mas chamadas de voz no PC dependem do **WhatsApp Desktop do Windows**, do acesso à janela de chamada, de uma rota de áudio disponível (por exemplo, **VB-CABLE**) e da internet/API de IA. O projeto não implementa a WhatsApp Business Platform Calling API. Se a voz Live falhar, a síntese local pode assumir; ela pode usar uma voz diferente da selecionada. O áudio parcial não é repetido automaticamente para evitar duplicidade.
+- **Recursos dependentes do Windows:** controles como brilho em telas externas, aplicativos específicos ou jogos da Steam/Epic dependem do suporte do hardware, permissões do sistema e instalação prévia dos programas.
+- **Firewall do Windows:** ao habilitar o Acesso Remoto/Mobile pela primeira vez, o Windows pode pedir permissão de rede local no Firewall.
+
+---
+
+## 18. Créditos
+
+- **Autor e mantenedor:** **JefersonPc**
+- **Nome oficial do aplicativo:** **JARVIS**
+- **Versão documentada:** **1.0.5**
+- Bibliotecas e ferramentas de terceiros mantêm seus respectivos créditos e licenças na distribuição do projeto.
+
+Builds automáticos de macOS, Linux e Windows para o JARVIS v1.0.5.
